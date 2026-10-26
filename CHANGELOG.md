@@ -2,6 +2,12 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.13.4] - 2026-10-26
+
+### Removed
+- Loading Font Awesome 7 on every page. BB Media Core 2.0.7 loads it now, so
+  update Core to 2.0.7 before (or with) this version.
+
 ## [2.13.3] - 2026-10-22
 
 ### Fixed

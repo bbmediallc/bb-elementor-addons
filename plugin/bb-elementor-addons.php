@@ -3,7 +3,7 @@
  * Plugin Name: B&B Media Elementor Add-Ons
  * Plugin URI: https://bandbmedia.com/
  * Description: Custom Elementor widgets by B&B Media: Hover Reveal List, Testimonial Slider, Section Intro, Gallery Slider, Logo Carousel, Photo Carousel, Team Grid, Product & Service Grid, Stats Grid and Gravity Form.
- * Version: 2.13.3
+ * Version: 2.13.4
  * Author: B&B Media, LLC
  * Author URI: https://bandbmedia.com/
  * Requires at least: 6.5
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Must match the Version header above. scripts/build.sh refuses to build
 // if they differ.
-define( 'BBEA_VERSION', '2.13.3' );
+define( 'BBEA_VERSION', '2.13.4' );
 define( 'BBEA_FILE', __FILE__ );
 define( 'BBEA_BASENAME', plugin_basename( __FILE__ ) );
 define( 'BBEA_URL', plugin_dir_url( __FILE__ ) );
@@ -34,9 +34,7 @@ require_once BBEA_PATH . 'includes/editor-tweaks.php';
 require_once BBEA_PATH . 'includes/admin-featured-image-column.php';
 require_once BBEA_PATH . 'includes/updater.php';
 
-add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'font-awesome-7', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css', [], '7.0.0' );
-} );
+// Font Awesome 7 is loaded site-wide by BB Media Core (since 2.0.7).
 
 add_action( 'elementor/elements/categories_registered', function ( $elements_manager ) {
 	$elements_manager->add_category( 'bb-media', [
