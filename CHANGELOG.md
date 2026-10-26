@@ -2,6 +2,12 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.13.5] - 2026-10-26
+
+### Removed
+- The featured image thumbnail column on the Pages list. BB Media Core 2.0.8
+  adds it now, so update Core to 2.0.8 before (or with) this version.
+
 ## [2.13.4] - 2026-10-26
 
 ### Removed
