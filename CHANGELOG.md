@@ -2,6 +2,12 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.17.1] - 2026-10-27
+
+### Added
+- Stats Grid: Column Gap and Row Gap under Style > Layout. Both start empty
+  (no gap, as before), so existing grids don't change.
+
 ## [2.17.0] - 2026-10-27
 
 ### Added

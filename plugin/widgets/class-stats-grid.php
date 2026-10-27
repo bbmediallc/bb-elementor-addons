@@ -133,6 +133,24 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 			'selectors'      => [ '{{WRAPPER}} .bbsg-grid' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
 		] );
 
+		// No defaults: stats sit edge to edge (0 gap) as before, with the
+		// dividers between them.
+		$this->add_responsive_control( 'column_gap', [
+			'label'      => 'Column Gap',
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', 'em', 'rem', '%' ],
+			'range'      => [ 'px' => [ 'min' => 0, 'max' => 120 ] ],
+			'selectors'  => [ '{{WRAPPER}} .bbsg-grid' => 'column-gap: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'row_gap', [
+			'label'      => 'Row Gap',
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', 'em', 'rem' ],
+			'range'      => [ 'px' => [ 'min' => 0, 'max' => 160 ] ],
+			'selectors'  => [ '{{WRAPPER}} .bbsg-grid' => 'row-gap: {{SIZE}}{{UNIT}};' ],
+		] );
+
 		$this->add_responsive_control( 'align', [
 			'label'     => 'Alignment',
 			'type'      => Controls_Manager::CHOOSE,
