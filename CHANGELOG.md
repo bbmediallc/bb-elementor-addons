@@ -2,6 +2,13 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.18.0] - 2026-10-27
+
+### Added
+- Product & Service Grid: Layout > Image Position (Left, Top or Right, set
+  per device), with Style > Image > Image Width and Image Spacing. Desktop
+  starts empty (Top) and phones default to Top, so existing grids don't change.
+
 ## [2.17.1] - 2026-10-27
 
 ### Added

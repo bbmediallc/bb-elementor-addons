@@ -197,6 +197,25 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'selectors'  => [ '{{WRAPPER}} .bbcg' => 'row-gap: {{SIZE}}{{UNIT}};' ],
 		] );
 
+		// Empty on desktop means Top, as before. Phones default to Top, which
+		// is what existing cards already do there.
+		$this->add_responsive_control( 'image_placement', [
+			'label'                => 'Image Position',
+			'type'                 => Controls_Manager::CHOOSE,
+			'options'              => [
+				'left'  => [ 'title' => 'Left', 'icon' => 'eicon-h-align-left' ],
+				'top'   => [ 'title' => 'Top', 'icon' => 'eicon-v-align-top' ],
+				'right' => [ 'title' => 'Right', 'icon' => 'eicon-h-align-right' ],
+			],
+			'mobile_default'       => 'top',
+			'selectors_dictionary' => [
+				'left'  => 'flex-direction: row; --bbcg-media-flex: 0 0 var(--bbcg-media-w, 40%);',
+				'top'   => 'flex-direction: column; --bbcg-media-flex: 0 1 auto;',
+				'right' => 'flex-direction: row-reverse; --bbcg-media-flex: 0 0 var(--bbcg-media-w, 40%);',
+			],
+			'selectors'            => [ '{{WRAPPER}} .bbcg-card' => '{{VALUE}}' ],
+		] );
+
 		$this->add_responsive_control( 'text_align', [
 			'label'                => 'Content Alignment',
 			'type'                 => Controls_Manager::CHOOSE,
@@ -272,6 +291,24 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 		$this->start_controls_section( 'section_style_image', [
 			'label' => 'Image',
 			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_responsive_control( 'image_width', [
+			'label'       => 'Image Width',
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ '%', 'px', 'em', 'rem' ],
+			'range'       => [ '%' => [ 'min' => 10, 'max' => 90 ], 'px' => [ 'min' => 60, 'max' => 800 ] ],
+			'description' => 'Used when Layout > Image Position is Left or Right. Default 40%.',
+			'selectors'   => [ '{{WRAPPER}} .bbcg-card' => '--bbcg-media-w: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'image_gap', [
+			'label'       => 'Image Spacing',
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ 'px', 'em', 'rem' ],
+			'range'       => [ 'px' => [ 'min' => 0, 'max' => 120 ] ],
+			'description' => 'Space between the image and the text.',
+			'selectors'   => [ '{{WRAPPER}} .bbcg-card' => 'gap: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_responsive_control( 'image_ratio', [

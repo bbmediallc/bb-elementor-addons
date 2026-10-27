@@ -10,8 +10,12 @@
 	overflow: hidden;
 }
 
+/* Image Position Left or Right sets --bbcg-media-flex to the Image Width.
+   Unset, it is the browser default, so top images behave as before. */
 .bbcg-media {
 	position: relative;
+	flex: var(--bbcg-media-flex, 0 1 auto);
+	min-width: 0;
 }
 
 .bbcg-image {
@@ -57,7 +61,7 @@
 .bbcg-content {
 	display: flex;
 	flex-direction: column;
-	flex: 1 1 auto;
+	flex: 1 1 auto;	min-width: 0;
 }
 
 .bbcg .bbcg-title,
