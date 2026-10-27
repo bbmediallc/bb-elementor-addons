@@ -162,6 +162,44 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 			'selectors' => [ '{{WRAPPER}} .bbsg-item' => 'text-align: {{VALUE}};' ],
 		] );
 
+		// Empty on desktop means Top, as before; phones default to Top too.
+		// Left or Right turns the stat into a two-column grid (number, then
+		// label and description); see stats-grid.css.
+		$this->add_responsive_control( 'number_position', [
+			'label'                => 'Number Position',
+			'type'                 => Controls_Manager::CHOOSE,
+			'options'              => [
+				'left'  => [ 'title' => 'Left', 'icon' => 'eicon-h-align-left' ],
+				'top'   => [ 'title' => 'Top', 'icon' => 'eicon-v-align-top' ],
+				'right' => [ 'title' => 'Right', 'icon' => 'eicon-h-align-right' ],
+			],
+			'mobile_default'       => 'top',
+			'selectors_dictionary' => [
+				'left'  => 'display: grid; grid-template-columns: var(--bbsg-num-w, auto) minmax(0, 1fr); --bbsg-num-col: 1; --bbsg-text-col: 2; --bbsg-label-top: 0px;',
+				'top'   => 'display: block; --bbsg-num-col: auto; --bbsg-text-col: auto; --bbsg-label-top: initial;',
+				'right' => 'display: grid; grid-template-columns: minmax(0, 1fr) var(--bbsg-num-w, auto); --bbsg-num-col: 2; --bbsg-text-col: 1; --bbsg-label-top: 0px;',
+			],
+			'selectors'            => [ '{{WRAPPER}} .bbsg-item' => '{{VALUE}}' ],
+		] );
+
+		$this->add_responsive_control( 'number_width', [
+			'label'       => 'Number Width',
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ 'px', 'em', 'rem', '%' ],
+			'range'       => [ 'px' => [ 'min' => 20, 'max' => 400 ] ],
+			'description' => 'For Left or Right. Empty fits the number; set a width so every stat\'s text lines up.',
+			'selectors'   => [ '{{WRAPPER}} .bbsg-item' => '--bbsg-num-w: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'number_gap', [
+			'label'       => 'Number Spacing',
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ 'px', 'em', 'rem' ],
+			'range'       => [ 'px' => [ 'min' => 0, 'max' => 200 ] ],
+			'description' => 'For Left or Right: space between the number and the text. Default 24px.',
+			'selectors'   => [ '{{WRAPPER}} .bbsg-item' => '--bbsg-num-gap: {{SIZE}}{{UNIT}};' ],
+		] );
+
 		$this->add_responsive_control( 'item_padding', [
 			'label'          => 'Stat Padding',
 			'type'           => Controls_Manager::DIMENSIONS,
@@ -311,7 +349,8 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 			'size_units' => [ 'px', 'em', 'rem' ],
 			'range'      => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
 			'default'    => [ 'unit' => 'px', 'size' => 12 ],
-			'selectors'  => [ '{{WRAPPER}} .bbsg-label' => 'margin-top: {{SIZE}}{{UNIT}};' ],
+			'description' => 'Not used when the number is on the left or right.',
+			'selectors'  => [ '{{WRAPPER}} .bbsg-label' => 'margin-top: var(--bbsg-label-top, {{SIZE}}{{UNIT}});' ],
 		] );
 
 		$this->end_controls_section();

@@ -2,6 +2,14 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.19.0] - 2026-10-27
+
+### Added
+- Stats Grid: Style > Layout > Number Position (Left, Top or Right, set per
+  device), with Number Width and Number Spacing for the side layouts.
+  Desktop starts empty (Top) and phones default to Top, so existing grids
+  don't change.
+
 ## [2.18.1] - 2026-10-27
 
 ### Added
