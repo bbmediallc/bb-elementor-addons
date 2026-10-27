@@ -74,6 +74,13 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 			'dynamic'     => [ 'active' => true ],
 		] );
 
+		$repeater->add_control( 'description', [
+			'label'   => 'Description',
+			'type'    => Controls_Manager::TEXTAREA,
+			'rows'    => 3,
+			'dynamic' => [ 'active' => true ],
+		] );
+
 		$this->add_control( 'stats', [
 			'label'       => 'Stats',
 			'type'        => Controls_Manager::REPEATER,
@@ -271,6 +278,40 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 		] );
 
 		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_style_desc', [
+			'label' => 'Description',
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'desc_color', [
+			'label'     => 'Color',
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .bbsg .bbsg-desc' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [
+			'name'     => 'desc_typography',
+			'selector' => '{{WRAPPER}} .bbsg .bbsg-desc',
+		] );
+
+		$this->add_responsive_control( 'desc_spacing', [
+			'label'      => 'Space Above',
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', 'em', 'rem' ],
+			'range'      => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
+			'selectors'  => [ '{{WRAPPER}} .bbsg .bbsg-desc' => 'margin-top: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'desc_max_width', [
+			'label'      => 'Max Width',
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', 'em', 'rem', '%' ],
+			'range'      => [ 'px' => [ 'min' => 100, 'max' => 800 ] ],
+			'selectors'  => [ '{{WRAPPER}} .bbsg .bbsg-desc' => 'max-width: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->end_controls_section();
 	}
 
 	protected function render() {
@@ -289,7 +330,8 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 					$number = isset( $stat['number'] ) ? trim( (string) $stat['number'] ) : '';
 					$suffix = isset( $stat['suffix'] ) ? trim( (string) $stat['suffix'] ) : '';
 					$label  = isset( $stat['label'] ) ? trim( (string) $stat['label'] ) : '';
-					if ( '' === $number && '' === $label ) {
+					$desc   = isset( $stat['description'] ) ? trim( (string) $stat['description'] ) : '';
+					if ( '' === $number && '' === $label && '' === $desc ) {
 						continue;
 					}
 					?>
@@ -299,6 +341,9 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 						<?php endif; ?>
 						<?php if ( '' !== $label ) : ?>
 							<div class="bbsg-label"><?php echo esc_html( $label ); ?></div>
+						<?php endif; ?>
+						<?php if ( '' !== $desc ) : ?>
+							<p class="bbsg-desc"><?php echo nl2br( esc_html( $desc ) ); ?></p>
 						<?php endif; ?>
 					</div>
 				<?php endforeach; ?>

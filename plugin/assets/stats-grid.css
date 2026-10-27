@@ -27,3 +27,12 @@
 	margin-top: 0.5em;
 	color: color-mix(in srgb, currentColor 70%, transparent);
 }
+
+/* Optional description under the label. Its margins are set here so the
+   theme's paragraph spacing doesn't add a gap at the bottom of each stat.
+   Inline-block so that with a Max Width it still follows the stat's
+   Alignment (left, center or right). */
+.bbsg .bbsg-desc {
+	display: inline-block;
+	margin: 0.75em 0 0;
+}

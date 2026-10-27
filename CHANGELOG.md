@@ -2,6 +2,13 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.16.0] - 2026-10-27
+
+### Added
+- Stats Grid: an optional Description for each stat, shown under its label,
+  with its own Color, Typography, Space Above and Max Width settings. Stats
+  without one look the same as before.
+
 ## [2.15.0] - 2026-10-27
 
 ### Added
