@@ -592,6 +592,18 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'selector' => '{{WRAPPER}} .bbcg-desc, {{WRAPPER}} .bbcg-desc p, {{WRAPPER}} .bbcg-desc li',
 		] );
 
+		// Replaces the theme's paragraph and list margins. Spacing below
+		// (on the last child, a stronger selector) still wins for the gap
+		// under the description.
+		$this->add_responsive_control( 'desc_paragraph_spacing', [
+			'label'       => 'Paragraph Spacing',
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ 'px', 'em', 'rem' ],
+			'range'       => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
+			'description' => 'Space between paragraphs and lists. Leave empty to use the theme\'s.',
+			'selectors'   => [ '{{WRAPPER}} .bbcg-desc > *' => 'margin-top: 0; margin-bottom: {{SIZE}}{{UNIT}};' ],
+		] );
+
 		$this->add_responsive_control( 'desc_spacing', [
 			'label'      => 'Spacing',
 			'type'       => Controls_Manager::SLIDER,

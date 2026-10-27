@@ -2,6 +2,13 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.18.1] - 2026-10-27
+
+### Added
+- Product & Service Grid: Paragraph Spacing under Style > Content >
+  Description, the space between paragraphs and lists. It starts empty (the
+  theme's spacing), so existing grids don't change.
+
 ## [2.18.0] - 2026-10-27
 
 ### Added
