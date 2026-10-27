@@ -2,6 +2,15 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.15.0] - 2026-10-27
+
+### Added
+- Project Mosaic: Text Position can put the category and title below the
+  image, as a white bordered card (the category in the site's accent
+  color). New Tile settings for border and padding, and Image settings to
+  show the whole image (good for drawings), plus its background, border and
+  radius. Existing mosaics look the same.
+
 ## [2.14.0] - 2026-10-27
 
 ### Added

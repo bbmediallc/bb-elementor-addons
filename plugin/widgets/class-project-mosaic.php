@@ -4,6 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use Elementor\Utils;
@@ -152,6 +153,17 @@ class BBEA_Project_Mosaic_Widget extends Widget_Base {
 			'options' => $this->tag_options(),
 		] );
 
+		$this->add_control( 'caption_position', [
+			'label'        => 'Text Position',
+			'type'         => Controls_Manager::SELECT,
+			'default'      => 'over',
+			'options'      => [
+				'over'  => 'Over the image',
+				'below' => 'Below the image (card)',
+			],
+			'prefix_class' => 'bbpm-caption-',
+		] );
+
 		$this->add_control( 'lightbox', [
 			'label'        => 'Open in Lightbox',
 			'type'         => Controls_Manager::SWITCHER,
@@ -245,19 +257,70 @@ class BBEA_Project_Mosaic_Widget extends Widget_Base {
 		$this->add_control( 'tile_bg', [
 			'label'       => 'Background',
 			'type'        => Controls_Manager::COLOR,
-			'description' => 'Shows while images load.',
+			'description' => 'Shows while images load, and behind the card when the text is below the image.',
 			'selectors'   => [ '{{WRAPPER}} .bbpm-inner' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Border::get_type(), [
+			'name'     => 'tile_border',
+			'selector' => '{{WRAPPER}} .bbpm-inner',
+		] );
+
+		$this->add_responsive_control( 'tile_padding', [
+			'label'      => 'Padding',
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', 'rem', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .bbpm-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->add_control( 'image_heading', [
+			'label'     => 'Image',
+			'type'      => Controls_Manager::HEADING,
+			'separator' => 'before',
+		] );
+
+		$this->add_responsive_control( 'image_fit', [
+			'label'       => 'Fit',
+			'type'        => Controls_Manager::SELECT,
+			'default'     => '',
+			'options'     => [
+				''        => 'Fill the tile (crop)',
+				'contain' => 'Show the whole image',
+			],
+			'description' => 'Show the whole image suits drawings and plans.',
+			'selectors'   => [ '{{WRAPPER}} .bbpm .bbpm-inner .bbpm-img' => 'object-fit: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'image_bg', [
+			'label'     => 'Background',
+			'type'      => Controls_Manager::COLOR,
+			'condition' => [ 'image_fit' => 'contain' ],
+			'selectors' => [ '{{WRAPPER}} .bbpm-media' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Border::get_type(), [
+			'name'     => 'image_border',
+			'selector' => '{{WRAPPER}} .bbpm-media',
+		] );
+
+		$this->add_responsive_control( 'image_radius', [
+			'label'      => 'Border Radius',
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%', 'em' ],
+			'selectors'  => [ '{{WRAPPER}} .bbpm-media' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->add_control( 'shade_heading', [
 			'label'     => 'Shade Behind Text',
 			'type'      => Controls_Manager::HEADING,
 			'separator' => 'before',
+			'condition' => [ 'caption_position' => 'over' ],
 		] );
 
 		$this->add_control( 'shade_color', [
 			'label'     => 'Color',
 			'type'      => Controls_Manager::COLOR,
+			'condition' => [ 'caption_position' => 'over' ],
 			'selectors' => [ '{{WRAPPER}} .bbpm' => '--bbpm-shade: {{VALUE}};' ],
 		] );
 
@@ -266,6 +329,7 @@ class BBEA_Project_Mosaic_Widget extends Widget_Base {
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ '%' ],
 			'range'      => [ '%' => [ 'min' => 0, 'max' => 100 ] ],
+			'condition'  => [ 'caption_position' => 'over' ],
 			'selectors'  => [ '{{WRAPPER}} .bbpm' => '--bbpm-shade-height: {{SIZE}}%;' ],
 		] );
 
@@ -403,7 +467,7 @@ class BBEA_Project_Mosaic_Widget extends Widget_Base {
 				?>
 				<div class="<?php echo esc_attr( $class ); ?>" role="listitem">
 					<<?php echo $inner_tag; ?> <?php $this->print_render_attribute_string( $key ); ?>>
-						<?php echo $img; ?>
+						<div class="bbpm-media"><?php echo $img; ?></div>
 						<?php if ( '' !== $eyebrow || '' !== $title ) : ?>
 							<div class="bbpm-caption">
 								<?php if ( '' !== $eyebrow ) : ?>

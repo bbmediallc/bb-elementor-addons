@@ -35,12 +35,20 @@
 .bbpm-inner {
 	position: relative;
 	display: block;
+	box-sizing: border-box;
 	width: 100%;
 	height: 100%;
 	overflow: hidden;
 	background-color: #1c1f22;
 	color: #ffffff;
 	text-decoration: none;
+}
+
+/* Over the image (default): the photo fills the whole tile. */
+.bbpm-media {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
 }
 
 .bbpm .bbpm-inner .bbpm-img {
@@ -107,4 +115,41 @@ a.bbpm-inner {
 a.bbpm-inner:focus-visible {
 	outline: 3px dashed #000000;
 	outline-offset: 3px;
+}
+
+/* Below the image (card): the image fills the space the text leaves, with
+   the text in normal flow under it. These defaults use :where() so they
+   weigh no more than the base rules, and every widget setting wins. */
+:where(.bbpm-caption-below) .bbpm-inner {
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	background-color: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	color: inherit;
+}
+
+:where(.bbpm-caption-below) .bbpm-media {
+	position: relative;
+	inset: auto;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+:where(.bbpm-caption-below) .bbpm-caption {
+	position: static;
+	flex: 0 0 auto;
+	padding: 18px 0 0;
+}
+
+.bbpm-caption-below .bbpm-inner::after {
+	display: none;
+}
+
+:where(.bbpm-caption-below) .bbpm .bbpm-eyebrow {
+	color: var(--e-global-color-accent, inherit);
+}
+
+:where(.bbpm-caption-below) .bbpm .bbpm-title {
+	color: inherit;
 }
