@@ -2,6 +2,12 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.17.0] - 2026-10-27
+
+### Added
+- Stats Grid: a Label HTML Tag setting (H1 to H6, div, p or span). It
+  defaults to div, as before, so existing grids don't change.
+
 ## [2.16.0] - 2026-10-27
 
 ### Added

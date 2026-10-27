@@ -28,6 +28,14 @@
 	color: color-mix(in srgb, currentColor 70%, transparent);
 }
 
+/* The label can be a heading or paragraph (Label HTML Tag); drop the
+   theme's bottom margin so the spacing stays the same as a div. A span is
+   made a block so it still sits on its own line. */
+.bbsg .bbsg-label {
+	display: block;
+	margin-bottom: 0;
+}
+
 /* Optional description under the label. Its margins are set here so the
    theme's paragraph spacing doesn't add a gap at the bottom of each stat.
    Inline-block so that with a Max Width it still follows the stat's

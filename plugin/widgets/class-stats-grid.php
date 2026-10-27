@@ -8,6 +8,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
+use Elementor\Utils;
 use Elementor\Widget_Base;
 
 class BBEA_Stats_Grid_Widget extends Widget_Base {
@@ -91,6 +92,24 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 				[ 'number' => '1,200', 'suffix' => '+', 'label' => 'Projects Completed' ],
 				[ 'number' => '98', 'suffix' => '%', 'label' => 'Client Satisfaction' ],
 				[ 'number' => '50', 'suffix' => '+', 'label' => 'Clients Served' ],
+			],
+		] );
+
+		// div by default, as before, so existing grids don't change.
+		$this->add_control( 'label_tag', [
+			'label'   => 'Label HTML Tag',
+			'type'    => Controls_Manager::SELECT,
+			'default' => 'div',
+			'options' => [
+				'h1'   => 'H1',
+				'h2'   => 'H2',
+				'h3'   => 'H3',
+				'h4'   => 'H4',
+				'h5'   => 'H5',
+				'h6'   => 'H6',
+				'div'  => 'div',
+				'p'    => 'p',
+				'span' => 'span',
 			],
 		] );
 
@@ -321,6 +340,8 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 		if ( ! $stats ) {
 			return;
 		}
+
+		$label_tag = Utils::validate_html_tag( isset( $s['label_tag'] ) ? $s['label_tag'] : 'div' );
 		?>
 		<div class="bbsg">
 			<div class="bbsg-grid" role="list">
@@ -340,7 +361,7 @@ class BBEA_Stats_Grid_Widget extends Widget_Base {
 							<div class="bbsg-value"><?php if ( '' !== $prefix ) : ?><span class="bbsg-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?><span class="bbsg-number"><?php echo esc_html( $number ); ?></span><?php if ( '' !== $suffix ) : ?><span class="bbsg-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?></div>
 						<?php endif; ?>
 						<?php if ( '' !== $label ) : ?>
-							<div class="bbsg-label"><?php echo esc_html( $label ); ?></div>
+							<<?php echo $label_tag; ?> class="bbsg-label"><?php echo esc_html( $label ); ?></<?php echo $label_tag; ?>>
 						<?php endif; ?>
 						<?php if ( '' !== $desc ) : ?>
 							<p class="bbsg-desc"><?php echo nl2br( esc_html( $desc ) ); ?></p>
