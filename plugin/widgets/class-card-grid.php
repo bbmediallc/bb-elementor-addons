@@ -246,6 +246,22 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'selectors'  => [ '{{WRAPPER}} .bbcg-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
+		// No defaults, so existing cards keep their spacing.
+		$this->add_responsive_control( 'card_padding', [
+			'label'      => 'Padding',
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', 'rem', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .bbcg-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'card_margin', [
+			'label'       => 'Margin',
+			'type'        => Controls_Manager::DIMENSIONS,
+			'size_units'  => [ 'px', 'em', 'rem', '%' ],
+			'description' => 'Added to the Layout gaps between cards.',
+			'selectors'   => [ '{{WRAPPER}} .bbcg-card' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
 		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
 			'name'     => 'card_shadow',
 			'selector' => '{{WRAPPER}} .bbcg-card',

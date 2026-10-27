@@ -10,6 +10,8 @@ Each `## [version]` section becomes the release notes on GitHub.
   over as they are. Pasted text comes in plain, and other formatting is
   stripped when the page is shown. Description Color, Typography and Spacing
   work as before, so existing grids look the same.
+- Product & Service Grid: Padding and Margin for the whole card under
+  Style > Card. Both start empty, so existing grids don't change.
 
 ## [2.13.6] - 2026-10-27
 
