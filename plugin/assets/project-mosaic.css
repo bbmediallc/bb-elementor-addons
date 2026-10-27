@@ -1,0 +1,110 @@
+/* Full width by default; inside a row container a widget otherwise shrinks
+   to its content. Advanced > Width in Elementor still overrides this. */
+.elementor-widget-bb-project-mosaic {
+	width: 100%;
+}
+
+.bbpm {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: 360px;
+	gap: 18px;
+}
+
+/* Each tile's size sets how many columns and rows it spans. The Tile Sizes
+   setting switches this off (every tile 1 × 1), by default on phones. */
+.bbpm-tile {
+	grid-column: span var(--bbpm-cols, 1);
+	grid-row: span var(--bbpm-rows, 1);
+	min-width: 0;
+}
+
+.bbpm-tile--wide {
+	--bbpm-cols: 2;
+}
+
+.bbpm-tile--tall {
+	--bbpm-rows: 2;
+}
+
+.bbpm-tile--large {
+	--bbpm-cols: 2;
+	--bbpm-rows: 2;
+}
+
+.bbpm-inner {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background-color: #1c1f22;
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.bbpm .bbpm-inner .bbpm-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transition: transform 0.6s ease;
+}
+
+.bbpm-zoom-yes .bbpm-inner:hover .bbpm-img,
+.bbpm-zoom-yes .bbpm-inner:focus-visible .bbpm-img {
+	transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bbpm .bbpm-inner .bbpm-img {
+		transition: none;
+	}
+}
+
+/* Dark fade up from the bottom so the white text reads on any photo. */
+.bbpm-inner::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(to top, var(--bbpm-shade, rgba(0, 0, 0, 0.75)), transparent var(--bbpm-shade-height, 55%));
+}
+
+.bbpm-caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+	padding: 20px 22px;
+}
+
+.bbpm .bbpm-eyebrow,
+.bbpm .bbpm-title {
+	margin: 0;
+	padding: 0;
+}
+
+.bbpm .bbpm-eyebrow {
+	margin-bottom: 4px;
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.bbpm .bbpm-title {
+	color: #ffffff;
+}
+
+a.bbpm-inner {
+	cursor: zoom-in;
+}
+
+/* Drawn outside the tile, on the page background (Tile > Focus Outline
+   Color changes it). */
+a.bbpm-inner:focus-visible {
+	outline: 3px dashed #000000;
+	outline-offset: 3px;
+}

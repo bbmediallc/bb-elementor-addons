@@ -2,6 +2,15 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.14.0] - 2026-10-27
+
+### Added
+- Project Mosaic widget: a photo grid where each project can be Normal,
+  Wide (2 columns), Tall (2 rows) or Large (2 × 2), with its category and
+  title over a dark fade at the bottom of the photo. Settings for columns,
+  row height, gap, the fade, text styles and an optional lightbox. Phones
+  show every tile the same size by default.
+
 ## [2.13.7] - 2026-10-27
 
 ### Changed
