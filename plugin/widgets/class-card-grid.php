@@ -15,6 +15,21 @@ use Elementor\Widget_Base;
 
 class BBEA_Card_Grid_Widget extends Widget_Base {
 
+	// The only formatting a card description may use: links, bold, italic and
+	// lists. Anything else (pasted headings, styles) is stripped, text kept.
+	const DESC_TAGS = [
+		'a'      => [ 'href' => true, 'target' => true, 'rel' => true, 'title' => true ],
+		'strong' => [],
+		'b'      => [],
+		'em'     => [],
+		'i'      => [],
+		'ul'     => [],
+		'ol'     => [],
+		'li'     => [],
+		'p'      => [],
+		'br'     => [],
+	];
+
 	public function get_name() {
 		return 'bb-card-grid';
 	}
@@ -95,9 +110,12 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'label_block' => true,
 		] );
 
+		// Same setting name as when this was a plain textarea, so saved text
+		// carries over. editor-tweaks.php trims its toolbar to the formats
+		// render() allows (see DESC_TAGS).
 		$repeater->add_control( 'description', [
 			'label'   => 'Description',
-			'type'    => Controls_Manager::TEXTAREA,
+			'type'    => Controls_Manager::WYSIWYG,
 			'default' => 'A short description of this item goes here.',
 		] );
 
@@ -513,12 +531,12 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 		$this->add_control( 'desc_color', [
 			'label'     => 'Color',
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .bbcg-desc' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .bbcg-desc, {{WRAPPER}} .bbcg-desc p, {{WRAPPER}} .bbcg-desc li' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'desc_typography',
-			'selector' => '{{WRAPPER}} .bbcg-desc',
+			'selector' => '{{WRAPPER}} .bbcg-desc, {{WRAPPER}} .bbcg-desc p, {{WRAPPER}} .bbcg-desc li',
 		] );
 
 		$this->add_responsive_control( 'desc_spacing', [
@@ -526,7 +544,7 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px', 'em', 'rem' ],
 			'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
-			'selectors'  => [ '{{WRAPPER}} .bbcg-desc' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .bbcg-desc > :last-child' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -635,7 +653,7 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 							<<?php echo $title_tag; ?> class="bbcg-title"><?php echo esc_html( $title ); ?></<?php echo $title_tag; ?>>
 						<?php endif; ?>
 						<?php if ( '' !== $desc ) : ?>
-							<p class="bbcg-desc"><?php echo esc_html( $desc ); ?></p>
+							<div class="bbcg-desc"><?php echo wpautop( wp_kses( $desc, self::DESC_TAGS ) ); ?></div>
 						<?php endif; ?>
 						<?php if ( $has_link ) : ?>
 							<a <?php $this->print_render_attribute_string( $key ); ?>>

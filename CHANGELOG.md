@@ -2,6 +2,15 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.13.7] - 2026-10-27
+
+### Changed
+- Product & Service Grid: card descriptions use a small editor with bold,
+  italic, bulleted and numbered lists, and links. Existing descriptions carry
+  over as they are. Pasted text comes in plain, and other formatting is
+  stripped when the page is shown. Description Color, Typography and Spacing
+  work as before, so existing grids look the same.
+
 ## [2.13.6] - 2026-10-27
 
 ### Added

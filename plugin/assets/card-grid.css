@@ -61,12 +61,20 @@
 }
 
 .bbcg .bbcg-title,
-.bbcg .bbcg-desc {
+.bbcg .bbcg-desc > :first-child {
 	margin-top: 0;
 }
 
-.bbcg .bbcg-desc:last-child {
+/* The description is a div of paragraphs and lists. Its last paragraph keeps
+   the theme's bottom margin (or the Spacing setting), the same space below
+   it as when the description was a single paragraph. */
+.bbcg .bbcg-desc:last-child > :last-child {
 	margin-bottom: 0;
+}
+
+.bbcg .bbcg-desc ul,
+.bbcg .bbcg-desc ol {
+	padding-left: 1.25em;
 }
 
 .bbcg-link {
