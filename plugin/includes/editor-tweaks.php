@@ -3,16 +3,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Keeping link options open (new window, nofollow) moved to BB Media Core
+// 2.0.9, which every site runs.
 add_action( 'elementor/editor/after_enqueue_styles', function () {
 	wp_add_inline_style(
 		'elementor-editor',
-		'.elementor-control-url-more-options {
-			display: block !important;
-			visibility: visible !important;
-			opacity: 1 !important;
-			height: auto !important;
-		}
-		.bbea-basic-editor .wp-media-buttons,
+		'.bbea-basic-editor .wp-media-buttons,
 		.bbea-basic-editor .wp-editor-tabs {
 			display: none !important;
 		}'

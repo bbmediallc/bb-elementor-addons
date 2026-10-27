@@ -2,6 +2,12 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.19.1] - 2026-10-27
+
+### Removed
+- Keeping Elementor link options open in the editor. It moved to BB Media
+  Core 2.0.9, which every site runs. Update Core first.
+
 ## [2.19.0] - 2026-10-27
 
 ### Added
