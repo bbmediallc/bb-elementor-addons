@@ -2,6 +2,13 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.13.6] - 2026-10-27
+
+### Added
+- Section Intro and Hover Reveal List: a Dot Width setting under the eyebrow
+  dot. Set it wider than Dot Size to turn the dot into a dash (Dot Size
+  becomes its thickness). It starts empty, so existing dots don't change.
+
 ## [2.13.5] - 2026-10-26
 
 ### Removed

@@ -342,6 +342,18 @@ class BBEA_Section_Intro_Widget extends Widget_Base {
 			'condition'  => [ 'show_dot' => 'yes' ],
 		] );
 
+		// No default, so existing dots keep their width. Must come after Dot
+		// Size so its width wins.
+		$this->add_responsive_control( 'eyebrow_dot_width', [
+			'label'       => 'Dot Width',
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => [ 'px', 'em' ],
+			'range'       => [ 'px' => [ 'min' => 2, 'max' => 120 ], 'em' => [ 'min' => 0.1, 'max' => 8, 'step' => 0.1 ] ],
+			'description' => 'Leave empty to match Dot Size. Set it wider for a dash.',
+			'selectors'   => [ '{{WRAPPER}} .bbsi-eyebrow-dot' => 'width: {{SIZE}}{{UNIT}};' ],
+			'condition'   => [ 'show_dot' => 'yes' ],
+		] );
+
 		$this->add_responsive_control( 'eyebrow_dot_radius', [
 			'label'      => 'Dot Border Radius',
 			'type'       => Controls_Manager::DIMENSIONS,
