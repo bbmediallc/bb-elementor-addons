@@ -2,6 +2,14 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.20.0] - 2026-11-30
+
+### Added
+- Product & Service Grid: button settings under Style > Link. Padding, border,
+  border radius, and background and shadow for normal and hover, plus hover
+  border color, transition speed and hover animation. All start empty, so
+  existing links don't change.
+
 ## [2.19.1] - 2026-10-27
 
 ### Removed

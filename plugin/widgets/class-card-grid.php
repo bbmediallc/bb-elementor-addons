@@ -640,6 +640,27 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'selectors'  => [ '{{WRAPPER}} .bbcg-link' => 'gap: {{SIZE}}{{UNIT}};' ],
 		] );
 
+		// Button settings. No defaults, so existing links stay plain text links.
+		$this->add_responsive_control( 'link_padding', [
+			'label'      => 'Padding',
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', 'rem' ],
+			'separator'  => 'before',
+			'selectors'  => [ '{{WRAPPER}} .bbcg-link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Border::get_type(), [
+			'name'     => 'link_border',
+			'selector' => '{{WRAPPER}} .bbcg-link',
+		] );
+
+		$this->add_responsive_control( 'link_radius', [
+			'label'      => 'Border Radius',
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%', 'em' ],
+			'selectors'  => [ '{{WRAPPER}} .bbcg-link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
 		$this->start_controls_tabs( 'link_tabs' );
 
 		$this->start_controls_tab( 'link_tab_normal', [ 'label' => 'Normal' ] );
@@ -650,6 +671,18 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'selectors' => [ '{{WRAPPER}} .bbcg-link' => 'color: {{VALUE}};' ],
 		] );
 
+		$this->add_group_control( Group_Control_Background::get_type(), [
+			'name'     => 'link_bg',
+			'types'    => [ 'classic', 'gradient' ],
+			'exclude'  => [ 'image' ],
+			'selector' => '{{WRAPPER}} .bbcg-link',
+		] );
+
+		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
+			'name'     => 'link_shadow',
+			'selector' => '{{WRAPPER}} .bbcg-link',
+		] );
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab( 'link_tab_hover', [ 'label' => 'Hover' ] );
@@ -658,6 +691,40 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'label'     => 'Color',
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => [ '{{WRAPPER}} .bbcg-link:hover, {{WRAPPER}} .bbcg-link:focus-visible' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Background::get_type(), [
+			'name'     => 'link_bg_hover',
+			'types'    => [ 'classic', 'gradient' ],
+			'exclude'  => [ 'image' ],
+			'selector' => '{{WRAPPER}} .bbcg-link:hover, {{WRAPPER}} .bbcg-link:focus-visible',
+		] );
+
+		$this->add_control( 'link_border_color_hover', [
+			'label'     => 'Border Color',
+			'type'      => Controls_Manager::COLOR,
+			'condition' => [ 'link_border_border!' => [ '', 'none' ] ],
+			'selectors' => [ '{{WRAPPER}} .bbcg-link:hover, {{WRAPPER}} .bbcg-link:focus-visible' => 'border-color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
+			'name'     => 'link_shadow_hover',
+			'selector' => '{{WRAPPER}} .bbcg-link:hover, {{WRAPPER}} .bbcg-link:focus-visible',
+		] );
+
+		$this->add_control( 'link_transition', [
+			'label'       => 'Transition (ms)',
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 0,
+			'max'         => 3000,
+			'step'        => 50,
+			'placeholder' => '0',
+			'selectors'   => [ '{{WRAPPER}} .bbcg-link' => 'transition-property: color, background-color, border-color, box-shadow, transform; transition-duration: {{VALUE}}ms;' ],
+		] );
+
+		$this->add_control( 'link_hover_animation', [
+			'label' => 'Hover Animation',
+			'type'  => Controls_Manager::HOVER_ANIMATION,
 		] );
 
 		$this->end_controls_tab();
@@ -697,6 +764,9 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 					$key = 'link_' . $i;
 					$this->add_link_attributes( $key, $c['link'] );
 					$this->add_render_attribute( $key, 'class', 'bbcg-link' );
+					if ( ! empty( $s['link_hover_animation'] ) ) {
+						$this->add_render_attribute( $key, 'class', 'elementor-animation-' . $s['link_hover_animation'] );
+					}
 				}
 				?>
 				<div class="bbcg-card" role="listitem">
