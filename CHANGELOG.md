@@ -2,6 +2,12 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.21.1] - 2026-12-14
+
+### Fixed
+- Testimonial Slider: the page could scroll sideways, mostly on phones, when
+  the section had less than 32px of side padding.
+
 ## [2.21.0] - 2026-12-14
 
 ### Added

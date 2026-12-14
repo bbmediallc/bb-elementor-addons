@@ -22,6 +22,18 @@
 	transition-delay: 0s;
 }
 
+/* Waiting slides sit 32px to the right, which made the page scroll sideways. */
+.bbts-slide:not(.is-active):not(.is-leaving) {
+	overflow-x: clip;
+}
+
+/* Same for the slide moving in, where the text can reach the screen edge. */
+@media (max-width: 1024px) {
+	.bbts-stage {
+		overflow-x: clip;
+	}
+}
+
 .bbts-card {
 	display: flex;
 	flex-direction: var(--bbts-dir, row);
