@@ -44,6 +44,26 @@
 	max-width: 100%;
 }
 
+/* No size set (see render()). A Height set in Elementor, even for one device,
+   has a more specific selector and wins. */
+.bblc--fallback-photo .bblc-item {
+	height: 320px;
+}
+
+.bblc--fallback-logo .bblc-item {
+	height: 80px;
+}
+
+@media (max-width: 767px) {
+	.bblc--fallback-photo .bblc-item {
+		height: 240px;
+	}
+
+	.bblc--fallback-logo .bblc-item {
+		height: 60px;
+	}
+}
+
 .bblc .bblc-item .bblc-img {
 	display: block;
 	width: auto;

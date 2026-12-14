@@ -2,6 +2,23 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.21.0-beta.2] - 2026-12-14
+
+### Changed
+- **Check existing sites:** Product & Service Grid and Team Grid now default to
+  2 columns on tablets and 1 on phones instead of keeping the desktop
+  columns. Any grid without its own tablet or phone Columns setting changes
+  when the site updates. Grids with their own settings, and grids set to 1
+  column on desktop, stay as they are.
+
+### Fixed
+- Photo Carousel and Logo Carousel could become thousands of pixels tall when
+  no Height, Max Width or Per View was set, because of how WordPress sizes
+  lazy-loaded images. Those carousels now default to 320px for photos (240px
+  on phones) and 80px for logos (60px on phones). Carousels with any of those
+  settings, and logos that are SVGs or small files, don't change.
+- MCP: bb-media/get-widgets now lists tablet and phone defaults.
+
 ## [2.21.0-beta.1] - 2026-12-14
 
 ### Added

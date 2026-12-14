@@ -183,6 +183,10 @@ function bbea_mcp_get_widgets( $input ) {
 	foreach ( $controls as $key => $control ) {
 		if ( bbea_mcp_is_setting( $control ) && ! bbea_mcp_responsive_base( $key, $controls ) ) {
 			$settings[ $key ] = bbea_mcp_describe( $control, $controls );
+			$by_device = bbea_mcp_device_defaults( $key, $control, $controls );
+			if ( $by_device ) {
+				$settings[ $key ]['device_defaults'] = $by_device;
+			}
 		}
 	}
 
@@ -202,7 +206,7 @@ function bbea_mcp_get_widgets( $input ) {
 			'box_shadow'     => '{ "horizontal", "vertical", "blur", "spread", "color" }.',
 			'repeater'       => 'List of rows, each an object with the keys in "fields".',
 		],
-		'devices'       => 'For settings marked responsive, the plain key is desktop. Add a suffix for other screens: _' . implode( ', _', bbea_mcp_devices() ) . '.',
+		'devices'       => 'For settings marked responsive, the plain key is desktop. Add a suffix for other screens: _' . implode( ', _', bbea_mcp_devices() ) . '. device_defaults lists the values those screens start with.',
 		'global_colors' => bbea_mcp_globals( 'colors' ),
 		'global_fonts'  => bbea_mcp_globals( 'typography' ),
 		'settings'      => $settings,
@@ -457,6 +461,29 @@ function bbea_mcp_responsive_base( $key, $controls ) {
 
 function bbea_mcp_is_responsive( $control ) {
 	return ! empty( $control['is_responsive'] ) || isset( $control['responsive'] );
+}
+
+// Defaults that differ by device, e.g. [ 'mobile' => 1 ]. Elementor keeps them
+// on the desktop control, or on one control per device, depending on the site.
+function bbea_mcp_device_defaults( $key, $control, $controls ) {
+	$defaults = [];
+	if ( ! bbea_mcp_is_responsive( $control ) ) {
+		return $defaults;
+	}
+	foreach ( bbea_mcp_devices() as $device ) {
+		if ( isset( $control[ $device . '_default' ] ) ) {
+			$default = $control[ $device . '_default' ];
+		} elseif ( isset( $controls[ $key . '_' . $device ]['default'] ) ) {
+			$default = $controls[ $key . '_' . $device ]['default'];
+		} else {
+			continue;
+		}
+		// Elementor fills in empty sizes for sliders and the like.
+		if ( '' !== $default && [] !== $default && ! ( is_array( $default ) && '' === implode( '', array_filter( array_diff_key( $default, [ 'unit' => 1, 'isLinked' => 1 ] ), 'is_scalar' ) ) ) ) {
+			$defaults[ $device ] = $default;
+		}
+	}
+	return $defaults;
 }
 
 function bbea_mcp_describe( $control, $controls ) {

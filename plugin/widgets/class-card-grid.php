@@ -177,7 +177,9 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'min'       => 1,
 			'max'       => 12,
 			'step'      => 1,
-			'default'   => 3,
+			'default'        => 3,
+			'tablet_default' => 2,
+			'mobile_default' => 1,
 			'selectors' => [ '{{WRAPPER}} .bbcg' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
 		] );
 
@@ -734,6 +736,25 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
+	// One column on desktop stays one column everywhere. Without this, the
+	// tablet default of 2 would split it. Not in the editor, where Columns
+	// changes are applied without rendering the widget again.
+	private function is_single_column() {
+		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			return false;
+		}
+		$saved = (array) $this->get_data( 'settings' );
+		if ( ! isset( $saved['columns'] ) || 1 !== (int) $saved['columns'] ) {
+			return false;
+		}
+		foreach ( $saved as $key => $value ) {
+			if ( 0 === strpos( $key, 'columns_' ) && '' !== $value && 1 !== (int) $value ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	protected function render() {
 		$s     = $this->get_settings_for_display();
 		$cards = ! empty( $s['cards'] ) ? $s['cards'] : [];
@@ -750,7 +771,7 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			$icon = ob_get_clean();
 		}
 		?>
-		<div class="bbcg" role="list">
+		<div class="bbcg"<?php echo $this->is_single_column() ? ' style="grid-template-columns:minmax(0,1fr)"' : ''; ?> role="list">
 			<?php foreach ( $cards as $i => $c ) : ?>
 				<?php
 				$title     = isset( $c['title'] ) ? trim( (string) $c['title'] ) : '';

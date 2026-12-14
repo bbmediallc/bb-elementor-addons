@@ -136,7 +136,9 @@ class BBEA_Team_Grid_Widget extends Widget_Base {
 			'min'       => 1,
 			'max'       => 12,
 			'step'      => 1,
-			'default'   => 4,
+			'default'        => 4,
+			'tablet_default' => 2,
+			'mobile_default' => 1,
 			'selectors' => [ '{{WRAPPER}} .bbtg' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
 		] );
 
@@ -282,6 +284,25 @@ class BBEA_Team_Grid_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
+	// One column on desktop stays one column everywhere. Without this, the
+	// tablet default of 2 would split it. Not in the editor, where Columns
+	// changes are applied without rendering the widget again.
+	private function is_single_column() {
+		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			return false;
+		}
+		$saved = (array) $this->get_data( 'settings' );
+		if ( ! isset( $saved['columns'] ) || 1 !== (int) $saved['columns'] ) {
+			return false;
+		}
+		foreach ( $saved as $key => $value ) {
+			if ( 0 === strpos( $key, 'columns_' ) && '' !== $value && 1 !== (int) $value ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	protected function render() {
 		$s       = $this->get_settings_for_display();
 		$members = ! empty( $s['members'] ) ? $s['members'] : [];
@@ -293,7 +314,7 @@ class BBEA_Team_Grid_Widget extends Widget_Base {
 		$name_tag  = Utils::validate_html_tag( $s['name_tag'] );
 		$title_tag = Utils::validate_html_tag( $s['title_tag'] );
 		?>
-		<div class="bbtg" role="list">
+		<div class="bbtg"<?php echo $this->is_single_column() ? ' style="grid-template-columns:minmax(0,1fr)"' : ''; ?> role="list">
 			<?php foreach ( $members as $m ) : ?>
 				<?php
 				$name  = isset( $m['name'] ) ? trim( (string) $m['name'] ) : '';
