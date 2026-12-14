@@ -11,12 +11,21 @@ option to Elementor's Spacer.
 plugin/                      Everything that ships. Becomes bb-elementor-addons/ in the zip.
   bb-elementor-addons.php      Main file: version number and loader. Never rename.
   widgets/                     One file per Elementor widget.
-  includes/                    Editor tweaks, Pages column, and the GitHub updater.
+  includes/                    Editor tweaks, MCP tools, and the GitHub updater.
   assets/                      Widget CSS and JavaScript, and the update icon.
 scripts/build.sh             Builds dist/bb-elementor-addons.zip.
 .github/workflows/           Checks the code and publishes releases on GitHub.
 CHANGELOG.md                 What changed in each version (becomes the release notes).
 ```
+
+## MCP tools
+
+`includes/mcp.php` lets Claude and other AI tools use these widgets over
+Elementor's MCP connection (Elementor 4.4+). Elementor's own tools refuse
+them. The `bb-media/` tools are get-widgets, read-widget, add-widget,
+update-widget and remove-widget. They read settings from each widget's
+controls, so new widgets and settings are picked up without extra work,
+unless a setting uses a control type that `bbea_mcp_value()` doesn't handle.
 
 ## Releasing a change
 

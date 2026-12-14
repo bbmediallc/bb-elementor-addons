@@ -2,6 +2,17 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.21.0-beta.1] - 2026-12-14
+
+### Added
+- MCP tools for every widget in this plugin, so Claude and other AI tools can
+  build pages with them: list the widgets and their settings, read one, add
+  one to a page, change or move it, and remove it. They appear on the same
+  connection as Elementor's own MCP tools, which can't edit these widgets.
+  Needs Elementor 4.4 or newer with its MCP switched on; other sites don't
+  change. Changes to a published page are saved as a draft until someone
+  publishes them.
+
 ## [2.20.0] - 2026-11-30
 
 ### Added
