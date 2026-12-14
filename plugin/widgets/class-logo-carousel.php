@@ -487,14 +487,19 @@ class BBEA_Logo_Carousel_Widget extends Widget_Base {
 			$items[] = $this->item_html( $logo, $s['image_size'], $i );
 		}
 
-		// With nothing sizing the images, WordPress's lazy-load sizing
-		// (sizes="auto") makes them 3000px wide, so logo-carousel.css sets a
-		// height. Images without a sizes attribute (SVGs, small files) never
-		// get that and keep their own size.
-		$unsized = empty( $s['logo_height']['size'] )
-			&& empty( $s['logo_max_width']['size'] )
-			&& ( 'slider' !== $mode || empty( $s['per_view'] ) )
-			&& false !== strpos( implode( '', $items ), ' sizes=' );
+		// With nothing sizing the images, WordPress's lazy-load sizing makes them
+		// 3000px wide. logo-carousel.css sets a height for just those images.
+		$unsized = true;
+		foreach ( $s as $key => $value ) {
+			if ( 0 === strpos( $key, 'logo_max_width' ) && ! empty( $value['size'] ) ) {
+				$unsized = false;
+			} elseif ( 'slider' === $mode && 0 === strpos( $key, 'per_view' ) && ! empty( $value ) ) {
+				$unsized = false;
+			}
+		}
+		if ( ! empty( $s['logo_height']['size'] ) ) {
+			$unsized = false;
+		}
 		?>
 		<div class="bblc bblc--<?php echo esc_attr( $mode ); ?><?php echo $config['pause'] ? ' bblc--pause' : ''; ?><?php echo $unsized ? ' bblc--fallback-logo' : ''; ?>" data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 			<?php if ( 'marquee' === $mode ) : ?>

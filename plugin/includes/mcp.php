@@ -190,7 +190,7 @@ function bbea_mcp_get_widgets( $input ) {
 		}
 	}
 
-	return [
+	$result = [
 		'widget_type'   => $widget->get_name(),
 		'title'         => $widget->get_title(),
 		'formats'       => [
@@ -211,6 +211,10 @@ function bbea_mcp_get_widgets( $input ) {
 		'global_fonts'  => bbea_mcp_globals( 'typography' ),
 		'settings'      => $settings,
 	];
+	if ( method_exists( $widget, 'new_widget_settings' ) ) {
+		$result['added_automatically'] = $widget->new_widget_settings();
+	}
+	return $result;
 }
 
 function bbea_mcp_read_widget( $input ) {
@@ -252,6 +256,19 @@ function bbea_mcp_add_widget( $input ) {
 
 	$new = isset( $input['settings'] ) && is_array( $input['settings'] ) ? $input['settings'] : [];
 	$result = bbea_mcp_apply( $widget, [], $new );
+	if ( method_exists( $widget, 'new_widget_settings' ) ) {
+		foreach ( $widget->new_widget_settings() as $key => $value ) {
+			if ( array_key_exists( $key, $new ) ) {
+				continue;
+			}
+			// Never more columns on a small screen than on desktop.
+			$base = bbea_mcp_responsive_base( $key, bbea_mcp_controls( $widget ) );
+			if ( '' !== $base && ! empty( $result['settings'][ $base ] ) ) {
+				$value = min( $value, (int) $result['settings'][ $base ] );
+			}
+			$result['settings'][ $key ] = $value;
+		}
+	}
 	$id = $page['mutator']->generate_id();
 	$tree = $page['mutator']->insert_at(
 		$page['tree'],

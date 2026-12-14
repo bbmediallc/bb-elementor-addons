@@ -44,22 +44,22 @@
 	max-width: 100%;
 }
 
-/* No size set (see render()). A Height set in Elementor, even for one device,
-   has a more specific selector and wins. */
-.bblc--fallback-photo .bblc-item {
+/* No size set (see render()). Only matches images WordPress gave sizes="auto",
+   which would otherwise be 3000px wide. :where() lets any other height win. */
+:where(.bblc--fallback-photo .bblc-item:has(.bblc-img[sizes^="auto" i])) {
 	height: 320px;
 }
 
-.bblc--fallback-logo .bblc-item {
+:where(.bblc--fallback-logo .bblc-item:has(.bblc-img[sizes^="auto" i])) {
 	height: 80px;
 }
 
 @media (max-width: 767px) {
-	.bblc--fallback-photo .bblc-item {
+	:where(.bblc--fallback-photo .bblc-item:has(.bblc-img[sizes^="auto" i])) {
 		height: 240px;
 	}
 
-	.bblc--fallback-logo .bblc-item {
+	:where(.bblc--fallback-logo .bblc-item:has(.bblc-img[sizes^="auto" i])) {
 		height: 60px;
 	}
 }

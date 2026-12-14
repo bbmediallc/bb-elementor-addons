@@ -2,6 +2,15 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.21.0-beta.3] - 2026-12-14
+
+### Changed
+- Product & Service Grids and Team Grids already on a site no longer change
+  when the plugin updates. Only newly added grids start with 2 columns on
+  tablets and 1 on phones. Replaces the beta.2 behavior.
+- The carousel height fix now applies only to the images that have the bug.
+  Any other height, including one from custom CSS on the item, wins.
+
 ## [2.21.0-beta.2] - 2026-12-14
 
 ### Changed

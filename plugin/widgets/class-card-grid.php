@@ -50,6 +50,22 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 		return [ 'card', 'cards', 'grid', 'product', 'service', 'logo', 'badge', 'label' ];
 	}
 
+	// Settings saved into each new copy of this widget. They aren't control
+	// defaults, because those would also change grids already on live sites.
+	public function new_widget_settings() {
+		return [
+			'columns_tablet' => 2,
+			'columns_mobile' => 1,
+		];
+	}
+
+	// The editor copies 'custom' into widgets added from the panel.
+	protected function get_initial_config() {
+		$config = parent::get_initial_config();
+		$config['custom'] = [ 'settings' => $this->new_widget_settings() ];
+		return $config;
+	}
+
 	public function get_style_depends() {
 		return [ 'bb-card-grid' ];
 	}
@@ -177,9 +193,7 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			'min'       => 1,
 			'max'       => 12,
 			'step'      => 1,
-			'default'        => 3,
-			'tablet_default' => 2,
-			'mobile_default' => 1,
+			'default'   => 3,
 			'selectors' => [ '{{WRAPPER}} .bbcg' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
 		] );
 
@@ -736,25 +750,6 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-	// One column on desktop stays one column everywhere. Without this, the
-	// tablet default of 2 would split it. Not in the editor, where Columns
-	// changes are applied without rendering the widget again.
-	private function is_single_column() {
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			return false;
-		}
-		$saved = (array) $this->get_data( 'settings' );
-		if ( ! isset( $saved['columns'] ) || 1 !== (int) $saved['columns'] ) {
-			return false;
-		}
-		foreach ( $saved as $key => $value ) {
-			if ( 0 === strpos( $key, 'columns_' ) && '' !== $value && 1 !== (int) $value ) {
-				return false;
-			}
-		}
-		return true;
-	}
-
 	protected function render() {
 		$s     = $this->get_settings_for_display();
 		$cards = ! empty( $s['cards'] ) ? $s['cards'] : [];
@@ -771,7 +766,7 @@ class BBEA_Card_Grid_Widget extends Widget_Base {
 			$icon = ob_get_clean();
 		}
 		?>
-		<div class="bbcg"<?php echo $this->is_single_column() ? ' style="grid-template-columns:minmax(0,1fr)"' : ''; ?> role="list">
+		<div class="bbcg" role="list">
 			<?php foreach ( $cards as $i => $c ) : ?>
 				<?php
 				$title     = isset( $c['title'] ) ? trim( (string) $c['title'] ) : '';

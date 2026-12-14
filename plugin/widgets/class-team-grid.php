@@ -31,6 +31,22 @@ class BBEA_Team_Grid_Widget extends Widget_Base {
 		return [ 'team', 'staff', 'people', 'members', 'employees', 'grid', 'headshots' ];
 	}
 
+	// Settings saved into each new copy of this widget. They aren't control
+	// defaults, because those would also change grids already on live sites.
+	public function new_widget_settings() {
+		return [
+			'columns_tablet' => 2,
+			'columns_mobile' => 1,
+		];
+	}
+
+	// The editor copies 'custom' into widgets added from the panel.
+	protected function get_initial_config() {
+		$config = parent::get_initial_config();
+		$config['custom'] = [ 'settings' => $this->new_widget_settings() ];
+		return $config;
+	}
+
 	public function get_style_depends() {
 		return [ 'bb-team-grid' ];
 	}
@@ -136,9 +152,7 @@ class BBEA_Team_Grid_Widget extends Widget_Base {
 			'min'       => 1,
 			'max'       => 12,
 			'step'      => 1,
-			'default'        => 4,
-			'tablet_default' => 2,
-			'mobile_default' => 1,
+			'default'   => 4,
 			'selectors' => [ '{{WRAPPER}} .bbtg' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
 		] );
 
@@ -284,25 +298,6 @@ class BBEA_Team_Grid_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-	// One column on desktop stays one column everywhere. Without this, the
-	// tablet default of 2 would split it. Not in the editor, where Columns
-	// changes are applied without rendering the widget again.
-	private function is_single_column() {
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			return false;
-		}
-		$saved = (array) $this->get_data( 'settings' );
-		if ( ! isset( $saved['columns'] ) || 1 !== (int) $saved['columns'] ) {
-			return false;
-		}
-		foreach ( $saved as $key => $value ) {
-			if ( 0 === strpos( $key, 'columns_' ) && '' !== $value && 1 !== (int) $value ) {
-				return false;
-			}
-		}
-		return true;
-	}
-
 	protected function render() {
 		$s       = $this->get_settings_for_display();
 		$members = ! empty( $s['members'] ) ? $s['members'] : [];
@@ -314,7 +309,7 @@ class BBEA_Team_Grid_Widget extends Widget_Base {
 		$name_tag  = Utils::validate_html_tag( $s['name_tag'] );
 		$title_tag = Utils::validate_html_tag( $s['title_tag'] );
 		?>
-		<div class="bbtg"<?php echo $this->is_single_column() ? ' style="grid-template-columns:minmax(0,1fr)"' : ''; ?> role="list">
+		<div class="bbtg" role="list">
 			<?php foreach ( $members as $m ) : ?>
 				<?php
 				$name  = isset( $m['name'] ) ? trim( (string) $m['name'] ) : '';
